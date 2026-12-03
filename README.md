@@ -6,14 +6,14 @@ Live shop site for **Bastard Tactical** — home-based Type 07 FFL and gunsmith 
 
 ## What this site is
 
-Static single-page shop site: services (prepaid local FFL transfer $25 plus tax, gunsmith packages, custom builds, 3D print on demand, ammo), how appointments work, about, and contact.
+Static single-page shop site: services (prepaid local FFL transfer $25 plus tax, gunsmith packages, polished triggers, custom builds, 3D print on demand, ammo), how appointments work, about, and contact.
 
 ## Files
 
 - `index.html` — shop page
 - `css/styles.css` — layout and type (system font fallbacks; no binary fonts in this repo)
-- `js/main.js` — mobile menu
-- `img/mark.svg` / `img/favicon.svg` — line torii mark
+- `js/main.js` — mobile menu and merch interest poll
+- `img/mark.svg` / `img/favicon.svg` — rollmark BT monogram (bone on dark, red sight dot)
 - `.github/workflows/pages.yml` — deploys GitHub Pages from the repo root on push to `main`
 - `.nojekyll` — skip Jekyll processing on Pages
 
