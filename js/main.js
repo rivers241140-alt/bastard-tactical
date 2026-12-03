@@ -28,3 +28,87 @@
     }
   });
 })();
+
+/* Merch interest poll — builds a pre-filled email; nothing is stored or sent from the page. */
+(function () {
+  var form = document.getElementById("merch-poll");
+  if (!form) return;
+
+  var status = document.getElementById("poll-status");
+  var copyBtn = document.getElementById("poll-copy");
+  var noteInput = document.getElementById("poll-note");
+  var inputs = Array.prototype.slice.call(form.querySelectorAll('input[name="pick"]'));
+  var NONE = "Just here for shop work (no merch)";
+  var TO = "bastardtactical@gmail.com";
+  var SUBJECT = "Bastard Tactical Merch Poll";
+
+  function setStatus(msg, kind) {
+    status.textContent = msg;
+    status.className = "poll__status" + (kind ? " is-" + kind : "");
+  }
+
+  function picks() {
+    return inputs.filter(function (i) { return i.checked; }).map(function (i) { return i.value; });
+  }
+
+  // "No merch" is exclusive: picking it clears the rest, and picking anything else clears it.
+  inputs.forEach(function (input) {
+    input.addEventListener("change", function () {
+      if (input.checked) {
+        inputs.forEach(function (other) {
+          if (other !== input && (input.value === NONE || other.value === NONE)) other.checked = false;
+        });
+      }
+      form.classList.remove("is-invalid");
+      if (picks().length) setStatus("");
+    });
+  });
+
+  function voteText() {
+    var lines = ["Merch poll vote:"];
+    picks().forEach(function (p) { lines.push("- " + p); });
+    var note = noteInput.value.trim();
+    if (note) lines.push("", "Size / idea: " + note);
+    return lines.join("\n");
+  }
+
+  function valid() {
+    if (picks().length) return true;
+    form.classList.add("is-invalid");
+    setStatus("Pick at least one option first.", "error");
+    return false;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!valid()) return;
+    window.location.href =
+      "mailto:" + TO + "?subject=" + encodeURIComponent(SUBJECT) + "&body=" + encodeURIComponent(voteText());
+    setStatus("Vote ready in your email app — hit send to count it. No email app? Use Copy my vote and text or DM it.", "ok");
+  });
+
+  copyBtn.addEventListener("click", function () {
+    if (!valid()) return;
+    var text = SUBJECT + "\n" + voteText();
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      setStatus(ok ? "Vote copied. Text it to (678) 634-5047 or DM @bastard_tactical." : "Couldn't copy. Send this by text or DM:\n" + text, ok ? "ok" : "error");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        setStatus("Vote copied. Text it to (678) 634-5047 or DM @bastard_tactical.", "ok");
+      }, fallback);
+    } else {
+      fallback();
+    }
+  });
+})();

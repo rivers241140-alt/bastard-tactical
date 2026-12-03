@@ -229,9 +229,10 @@ button:focus-visible,
 }
 
 .brand__mark {
-  width: 1.85rem;
-  height: 1.65rem;
-  color: var(--red);
+  width: 2.25rem;
+  height: 2.25rem;
+  color: #eceae4;
+  --mark-accent: var(--red);
   flex-shrink: 0;
 }
 
@@ -365,8 +366,10 @@ button:focus-visible,
   position: absolute;
   right: -6%;
   top: 8%;
-  width: min(42vw, 28rem);
-  color: rgba(200, 29, 37, 0.09);
+  width: min(52vw, 30rem);
+  aspect-ratio: 1;
+  color: rgba(236, 234, 228, 0.06);
+  --mark-accent: rgba(200, 29, 37, 0.22);
   pointer-events: none;
 }
 
@@ -772,105 +775,6 @@ button:focus-visible,
 }
 
 /* ----- Merch ----- */
-.merch-kicker {
-  margin: 0 0 1rem;
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 0.92rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--text);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.55rem 1rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid var(--stroke);
-}
-
-.merch-kicker::before {
-  content: "";
-  width: 1.15rem;
-  height: 2px;
-  background: var(--red);
-  flex-shrink: 0;
-  align-self: center;
-}
-
-.merch-kicker--sub {
-  margin-top: 2rem;
-}
-
-.merch-kicker span {
-  font-family: var(--body);
-  font-weight: 400;
-  font-size: 0.95rem;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--dim);
-}
-
-.merch-grid {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: 1fr;
-}
-
-.product {
-  padding: 0;
-}
-
-.product__art {
-  background: #080809;
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-bottom: 1px solid var(--stroke);
-}
-
-.product__art--wide {
-  aspect-ratio: 16 / 9;
-  background: #111113;
-}
-
-.product__art img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.product__art--wide img {
-  object-fit: cover;
-}
-
-.product__body {
-  padding: 1.25rem 1.3rem 1.4rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-
-.product h3 {
-  font-size: 1.25rem;
-  margin-bottom: 0.55rem;
-}
-
-.product__body p {
-  margin: 0 0 1.1rem;
-  flex: 1 1 auto;
-}
-
-.product__body strong {
-  color: var(--text);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.product .btn {
-  width: 100%;
-}
-
 .merch-note {
   margin: 1.25rem 0 0;
   color: var(--dim);
@@ -908,9 +812,10 @@ button:focus-visible,
 }
 
 .footer-brand svg {
-  width: 1.35rem;
-  height: 1.2rem;
-  color: var(--red);
+  width: 1.75rem;
+  height: 1.75rem;
+  color: #eceae4;
+  --mark-accent: var(--red);
 }
 
 .draft-tag {
@@ -936,6 +841,10 @@ button:focus-visible,
     grid-template-columns: 1fr 1fr;
   }
 
+  .grid-4 .card:last-child {
+    grid-column: 1 / -1;
+  }
+
   .steps {
     grid-template-columns: repeat(3, 1fr);
     gap: 0;
@@ -958,10 +867,6 @@ button:focus-visible,
     grid-template-columns: 1fr 1fr;
   }
 
-  .merch-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .site-footer .wrap {
     grid-template-columns: 1fr auto;
     align-items: end;
@@ -970,8 +875,16 @@ button:focus-visible,
 
 @media (min-width: 980px) {
   .grid-4 {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     grid-column: 1 / -1;
+  }
+
+  .grid-4 .card {
+    grid-column: span 2;
+  }
+
+  .grid-4 .card:nth-child(n + 4) {
+    grid-column: span 3;
   }
 
   .services {
@@ -1164,4 +1077,156 @@ button:focus-visible,
 
 .grid-4 .card p {
   flex: 1 1 auto;
+}
+
+/* ----- Merch interest poll ----- */
+.poll {
+  max-width: 46rem;
+  gap: 1.35rem;
+}
+
+.poll__group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.poll__group legend,
+.poll__note label {
+  display: block;
+  padding: 0;
+  margin-bottom: 0.7rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.poll__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: block;
+  padding: 0.6rem 0.95rem;
+  border: 1px solid var(--stroke-2);
+  background: var(--bg-2);
+  color: var(--steel);
+  font-family: var(--display);
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+.chip:hover span {
+  border-color: var(--red-dim);
+  color: var(--text);
+}
+
+.chip input:checked + span {
+  border-color: var(--red);
+  background: rgba(200, 29, 37, 0.16);
+  color: #eceae4;
+  box-shadow: inset 3px 0 0 var(--red);
+}
+
+.chip input:focus-visible + span {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.poll.is-invalid .chip span {
+  border-color: var(--red-dim);
+}
+
+.poll__note input {
+  width: 100%;
+  background: var(--bg-2);
+  border: 1px solid var(--stroke-2);
+  color: var(--text);
+  font: inherit;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0;
+}
+
+.poll__note input::placeholder {
+  color: var(--dim);
+}
+
+.poll__note input:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.poll__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.poll__actions .btn {
+  width: auto;
+  flex: 0 1 auto;
+  cursor: pointer;
+  font-family: var(--display);
+}
+
+.poll__status {
+  white-space: pre-line;
+  margin: 0;
+  min-height: 1.5em;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.poll .poll__status:empty {
+  display: none;
+}
+
+.poll__status.is-error {
+  color: var(--red-2);
+}
+
+.poll__status.is-ok {
+  color: var(--text);
+}
+
+@media (max-width: 959px) {
+  .poll__actions .btn {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+}
+
+/* ----- Services layout (tablet): transfer banner on top, then 2-up cards ----- */
+@media (min-width: 720px) and (max-width: 979px) {
+  .services {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .card--feature {
+    grid-row: auto;
+  }
 }
