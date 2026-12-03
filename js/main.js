@@ -112,3 +112,98 @@
     }
   });
 })();
+
+/* 18+ gate. Head script adds .age-ok before paint when bt_age_verified_v1 is set. */
+(function () {
+  var KEY = "bt_age_verified_v1";
+  var root = document.documentElement;
+  var gate = document.getElementById("age-gate");
+  if (!gate) return;
+
+  var ask = document.getElementById("age-gate-ask");
+  var denied = document.getElementById("age-gate-denied");
+  var yes = document.getElementById("age-yes");
+  var no = document.getElementById("age-no");
+  var blocked = [
+    document.querySelector(".skip"),
+    document.querySelector(".site-header"),
+    document.querySelector("main"),
+    document.querySelector(".site-footer")
+  ];
+
+  function setInert(on) {
+    blocked.forEach(function (el) {
+      if (el) el.inert = on;
+    });
+  }
+
+  function focusable() {
+    return Array.prototype.filter.call(gate.querySelectorAll("button, a[href]"), function (el) {
+      return !el.disabled && !el.closest("[hidden]");
+    });
+  }
+
+  function blockEscape(e) {
+    if (e.key !== "Escape") return;
+    e.preventDefault();
+    e.stopPropagation();
+  }
+
+  function unlock() {
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    root.classList.add("age-ok");
+    document.removeEventListener("keydown", blockEscape, true);
+    setInert(false);
+    if (gate.parentNode) gate.parentNode.removeChild(gate);
+  }
+
+  if (root.classList.contains("age-ok")) {
+    if (gate.parentNode) gate.parentNode.removeChild(gate);
+    return;
+  }
+
+  setInert(true);
+  document.addEventListener("keydown", blockEscape, true);
+
+  gate.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var items = focusable();
+    if (!items.length) return;
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  gate.addEventListener("mousedown", function (e) {
+    if (e.target === gate) e.preventDefault();
+  });
+
+  gate.addEventListener("click", function (e) {
+    if (e.target === gate) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  });
+
+  if (yes) yes.addEventListener("click", unlock);
+
+  if (no) {
+    no.addEventListener("click", function () {
+      if (ask) ask.hidden = true;
+      if (denied) denied.hidden = false;
+      gate.setAttribute("aria-labelledby", "age-gate-denied-title");
+      gate.removeAttribute("aria-describedby");
+      var leave = denied && denied.querySelector("a");
+      if (leave) leave.focus();
+    });
+  }
+
+  var initial = focusable();
+  if (initial.length) initial[0].focus();
+})();

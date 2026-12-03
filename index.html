@@ -7,6 +7,20 @@
   <meta name="description" content="Home-based Type 07 FFL and gunsmith in Culloden, Georgia. Appointment only. FFL transfers $25. Polished triggers, custom builds, gunsmithing, 3D print on demand.">
   <meta name="theme-color" content="#0b0b0c">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("bt_age_verified_v1") === "1") {
+          document.documentElement.classList.add("age-ok");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    html.age-ok .age-gate { display: none !important; }
+    html:not(.age-ok),
+    html:not(.age-ok) body { overflow: hidden; height: 100%; }
+  </style>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -24,6 +38,30 @@
       <circle cx="581.0345" cy="202.5862" r="25.8621" style="fill: var(--mark-accent, currentColor)"/>
     </symbol>
   </svg>
+
+  <div class="age-gate" id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title" aria-describedby="age-gate-sub">
+    <div class="age-gate__card">
+      <svg class="age-gate__mark" aria-hidden="true"><use href="#bt-mark"/></svg>
+
+      <div id="age-gate-ask">
+        <p class="kicker kicker--red age-gate__eyebrow">AGE CHECK · 18+ ONLY</p>
+        <h2 id="age-gate-title">What kind of <span class="age-gate__keep">18-year-old</span> are you?</h2>
+        <p class="age-gate__sub" id="age-gate-sub">You must be at least 18 to browse Bastard Tactical.</p>
+        <div class="age-gate__actions">
+          <button type="button" class="btn btn--red" id="age-yes">Legally 18</button>
+          <button type="button" class="btn age-gate__no" id="age-no">Not 18</button>
+        </div>
+      </div>
+
+      <div id="age-gate-denied" hidden aria-live="polite">
+        <p class="kicker kicker--red age-gate__eyebrow">AGE CHECK · 18+ ONLY</p>
+        <h2 id="age-gate-denied-title">Come back when you're 18.</h2>
+        <div class="age-gate__actions">
+          <a class="btn btn--red" href="https://www.google.com" rel="noopener noreferrer">Leave site</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <a class="skip" href="#main">Skip to content</a>
 
